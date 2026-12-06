@@ -19,6 +19,16 @@ window.VYASA_CONFIG = {
     // Turn this on only after Code.gs with IMAGE_UPLOADS has been deployed (see backend/google-apps-script/README.md).
     imageUploads: true,
 
+    // A notice in a slim band above the menu, on every page except the one it links to.
+    // A visitor can close it; it comes back for everyone when `title` or `text` changes.
+    // Set `announcement: null` to remove it.
+    announcement: {
+        title: 'The offerings of 2026 are now published.',
+        text: 'Read the garland of gratitude devotees have offered to Gurudev.',
+        link: 'offerings.html?year=2026',
+        until: null              // optional 'YYYY-MM-DD'; the notice is hidden after this day
+    },
+
     years: [
         {
             year: 2026,

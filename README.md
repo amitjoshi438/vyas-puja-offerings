@@ -100,6 +100,28 @@ years: [
 
 See [data/README.md](data/README.md) for the file formats.
 
+## Announcing news to visitors
+
+A slim marigold band above the menu can tell visitors something new, such as that this year's offerings are published. It is set by `announcement` in `scripts/config.js`:
+
+```js
+announcement: {
+  title: 'The offerings of 2026 are now published.',
+  text: 'Read the garland of gratitude devotees have offered to Gurudev.',
+  link: 'offerings.html?year=2026',
+  until: null
+}
+```
+
+| Field | Meaning |
+|---|---|
+| `title` | The main line. Required. |
+| `text` | A second line after the title. Hidden on phones. |
+| `link` | Where the band leads. The band is not shown on that page itself. |
+| `until` | Optional `'YYYY-MM-DD'`. The band disappears after this day. |
+
+A visitor can close the band and it stays closed for them. Changing `title` or `text` shows it again to everyone. Set `announcement: null` to remove it. After any change, bump the `?v=` on `config.js` in every page.
+
 ## Adding a book of an earlier year
 
 The books on `books.html` (and under the year cards on the home page) come from `books` in `scripts/config.js`, newest first. To add one:

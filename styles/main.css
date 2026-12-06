@@ -420,6 +420,153 @@ button { cursor: pointer; background: none; border: 0; }
     .site-nav a.nav-cta { margin-top: 1rem; text-align: center; font-family: var(--font-ui); font-size: .9rem; letter-spacing: .16em; text-transform: uppercase; padding: 1rem; }
 }
 
+/* ---------- Announcement band (above the header; set in config.js) ---------- */
+.announce {
+    position: relative;
+    display: grid;
+    grid-template-rows: 1fr;
+    overflow: hidden;
+    color: var(--night);
+    background:
+        radial-gradient(420px 60px at 50% 0, rgba(255, 227, 163, .55), transparent 75%),
+        linear-gradient(90deg, var(--saffron), var(--marigold) 24%, var(--marigold) 76%, var(--saffron));
+    box-shadow: inset 0 -1px 0 rgba(44, 11, 9, .28);
+    transition: grid-template-rows .45s var(--ease-out), opacity .45s ease;
+}
+/* One slow glint of light across the band when it first appears */
+.announce::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(100deg, transparent 35%, rgba(255, 251, 239, .55) 50%, transparent 65%);
+    transform: translateX(-100%);
+    animation: announceSheen 2.4s var(--ease-out) .5s both;
+    pointer-events: none;
+}
+.announce.is-closing { grid-template-rows: 0fr; opacity: 0; }
+.announce-wrap { min-height: 0; overflow: hidden; }
+
+.announce-inner {
+    position: relative;
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr) 40px;
+    align-items: center;
+    min-height: 44px;
+    padding-top: .35rem;
+    padding-bottom: .35rem;
+}
+.announce-center {
+    grid-column: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .8rem;
+    min-width: 0;
+}
+
+/* A tiny strand of rose, jasmine and rose */
+.announce-flowers {
+    position: relative;
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+}
+.announce-flowers::before {
+    content: '';
+    position: absolute;
+    left: -4px; right: -4px; top: 50%;
+    height: 1px;
+    background: rgba(44, 11, 9, .45);
+}
+.announce-flowers i {
+    position: relative;
+    width: 14px; height: 14px;
+    -webkit-mask: var(--rose) center / contain no-repeat;
+    mask: var(--rose) center / contain no-repeat;
+    background: var(--kumkum);
+    animation: announceBloom .7s var(--ease-out) both;
+}
+.announce-flowers i:nth-child(2) {
+    -webkit-mask-image: var(--jasmine);
+    mask-image: var(--jasmine);
+    background: var(--paper-hi);
+    filter: drop-shadow(0 0 1px rgba(44, 11, 9, .5));
+    animation-delay: .12s;
+}
+.announce-flowers i:nth-child(3) { background: #cf3f6b; animation-delay: .24s; }
+
+.announce-message {
+    display: inline;
+    font-family: var(--font-read);
+    font-size: 1rem;
+    line-height: 1.35;
+    text-align: center;
+    text-decoration: none;
+    color: inherit;
+}
+.announce-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: .005em;
+}
+.announce-text { font-style: italic; }
+a.announce-message .announce-text {
+    text-decoration: underline;
+    text-decoration-color: rgba(44, 11, 9, .4);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    transition: text-decoration-color .2s ease;
+}
+.announce-arrow {
+    display: inline-block;
+    width: 1em; height: 1em;
+    margin-left: .3rem;
+    vertical-align: -.14em;
+    transition: transform .3s var(--ease-out);
+}
+.announce-nowrap { white-space: nowrap; }
+.announce-arrow--phone { display: none; }
+a.announce-message:hover .announce-text,
+a.announce-message:hover .announce-title { text-decoration-color: var(--night); }
+a.announce-message:hover .announce-arrow { transform: translateX(4px); }
+
+.announce-close {
+    grid-column: 3;
+    justify-self: end;
+    display: grid;
+    place-items: center;
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    color: var(--night);
+    transition: background-color .2s ease;
+}
+.announce-close svg { width: 18px; height: 18px; }
+.announce-close:hover { background: rgba(44, 11, 9, .1); }
+.announce :focus-visible { outline-color: var(--night); outline-offset: 2px; }
+
+@keyframes announceSheen { to { transform: translateX(100%); } }
+@keyframes announceBloom { from { opacity: 0; transform: scale(.2) rotate(-60deg); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 640px) {
+    .announce-inner { grid-template-columns: 32px minmax(0, 1fr) 40px; }
+    .announce-center { gap: .6rem; }
+    .announce-message { font-size: .95rem; }
+    .announce-text { display: none; }
+    .announce-arrow--phone { display: inline-block; }
+    a.announce-message .announce-title {
+        text-decoration: underline;
+        text-decoration-color: rgba(44, 11, 9, .4);
+        text-decoration-thickness: 1px;
+        text-underline-offset: 3px;
+    }
+}
+@media (max-width: 420px) {
+    .announce-inner { grid-template-columns: 8px minmax(0, 1fr) 40px; }
+    .announce-flowers { display: none; }
+}
+@media print { .announce { display: none; } }
+
 /* ---------- Dark page heroes (shared by inner pages) ---------- */
 .page-hero {
     position: relative;

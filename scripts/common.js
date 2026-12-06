@@ -213,6 +213,85 @@
         window.addEventListener('scroll', onScroll, { passive: true });
     }
 
+    // ---------- Announcement band (`announcement` in config.js) ----------
+    const ANNOUNCE_KEY = 'vp-announcement-closed';
+
+    // Closing is remembered per wording, so a new notice shows again to everyone.
+    function announcementId(a) {
+        const s = `${cleanLine(a.title)}|${cleanLine(a.text)}`;
+        let h = 0;
+        for (let i = 0; i < s.length; i++) h = (Math.imul(h, 31) + s.charCodeAt(i)) | 0;
+        return String(h >>> 0);
+    }
+
+    function initAnnouncement() {
+        const a = config.announcement;
+        const header = document.querySelector('.site-header');
+        if (!a || !header || !cleanLine(a.title)) return;
+        if (a.until) {
+            const end = new Date(a.until + 'T23:59:59');
+            if (!isNaN(end) && Date.now() > end.getTime()) return;
+        }
+        let href = '';
+        if (cleanLine(a.link)) {
+            let target = null;
+            try { target = new URL(cleanLine(a.link), location.href); } catch (_) { /* bad link: show without it */ }
+            if (target && target.pathname === location.pathname) return;   // already on that page
+            if (target && /^https?:$/.test(target.protocol)) href = cleanLine(a.link);
+        }
+        const id = announcementId(a);
+        try {
+            if (localStorage.getItem(ANNOUNCE_KEY) === id) return;
+        } catch (_) { /* storage blocked: show it */ }
+
+        const title = cleanLine(a.title);
+        const text = cleanLine(a.text);
+        const arrowSvg = cls => `<svg class="announce-arrow${cls}" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+        // Keep the arrow on the same line as the last word.
+        const withArrow = (s, cls) => {
+            if (!href) return escapeHtml(s);
+            const cut = s.lastIndexOf(' ') + 1;
+            return `${escapeHtml(s.slice(0, cut))}<span class="announce-nowrap">${escapeHtml(s.slice(cut))}${arrowSvg(cls)}</span>`;
+        };
+        // On phones the second line is hidden, so the title then carries its own arrow.
+        const body = text
+            ? `<strong class="announce-title">${withArrow(title, ' announce-arrow--phone')}</strong> <span class="announce-text">${withArrow(text, '')}</span>`
+            : `<strong class="announce-title">${withArrow(title, '')}</strong>`;
+
+        const band = document.createElement('aside');
+        band.className = 'announce';
+        band.setAttribute('aria-label', 'Announcement');
+        band.innerHTML = `
+            <div class="announce-wrap">
+                <div class="container announce-inner">
+                    <div class="announce-center">
+                        <span class="announce-flowers" aria-hidden="true"><i></i><i></i><i></i></span>
+                        ${href
+                            ? `<a class="announce-message" href="${escapeHtml(href)}">${body}</a>`
+                            : `<p class="announce-message">${body}</p>`}
+                    </div>
+                    <button class="announce-close" type="button" aria-label="Close this notice">
+                        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                    </button>
+                </div>
+            </div>`;
+
+        band.querySelector('.announce-close').addEventListener('click', () => {
+            try { localStorage.setItem(ANNOUNCE_KEY, id); } catch (_) { /* closes for this visit only */ }
+            const brand = header.querySelector('a, button');
+            if (brand) brand.focus({ preventScroll: true });
+            let removed = false;
+            const remove = () => { if (!removed) { removed = true; band.remove(); } };
+            band.addEventListener('transitionend', e => {
+                if (e.target === band && e.propertyName === 'grid-template-rows') remove();
+            });
+            setTimeout(remove, 700);
+            band.classList.add('is-closing');
+        });
+
+        header.parentNode.insertBefore(band, header);
+    }
+
     // ---------- Reveal on scroll ----------
     function initReveal(root = document) {
         const items = root.querySelectorAll('[data-reveal]:not(.is-visible)');
@@ -259,6 +338,10 @@
         prefersReducedMotion,
         initReveal
     };
+
+    // Added straight away (this script sits at the end of <body>) so the page doesn't jump.
+    if (document.querySelector('.site-header')) initAnnouncement();
+    else document.addEventListener('DOMContentLoaded', initAnnouncement);
 
     document.addEventListener('DOMContentLoaded', () => {
         bindYearText();
