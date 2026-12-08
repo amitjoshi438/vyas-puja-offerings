@@ -339,6 +339,9 @@
         initReveal
     };
 
+    // While this year's form is closed, `.open-only` elements hide and `.closed-only` ones show (see main.css).
+    document.documentElement.classList.toggle('offers-closed', !isSubmissionOpen(currentYear()));
+
     // Added straight away (this script sits at the end of <body>) so the page doesn't jump.
     if (document.querySelector('.site-header')) initAnnouncement();
     else document.addEventListener('DOMContentLoaded', initAnnouncement);

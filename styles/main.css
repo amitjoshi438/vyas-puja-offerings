@@ -420,6 +420,10 @@ button { cursor: pointer; background: none; border: 0; }
     .site-nav a.nav-cta { margin-top: 1rem; text-align: center; font-family: var(--font-ui); font-size: .9rem; letter-spacing: .16em; text-transform: uppercase; padding: 1rem; }
 }
 
+/* Links to the form while offerings are open, links to read them once closed (class set by common.js) */
+.offers-closed .open-only,
+html:not(.offers-closed) .closed-only { display: none !important; }
+
 /* ---------- Announcement band (above the header; set in config.js) ---------- */
 .announce {
     position: relative;

@@ -88,7 +88,7 @@ years: [
 | `edition` | Which edition this year is. Kept for the archive and the book tool; the website no longer shows it. |
 | `dataFile` | Static JSON for archived offerings (optional). |
 | `live` | Also fetch approved offerings from the Apps Script. |
-| `submissionsOpen` | Show the form for this year. |
+| `submissionsOpen` | Show the form for this year. When `false`, the form page says offerings are closed, and the site's "Offer" buttons turn into "Read the offerings" links or are hidden. In the HTML, mark open-time items `open-only` and their closed-time replacements `closed-only`; `common.js` switches between them. |
 | `closesOn` | Optional `'YYYY-MM-DD'`. The form closes automatically after this day. |
 
 **At the end of a year**, follow *Closing a year and archiving it* in the [backend guide](backend/google-apps-script/README.md#closing-a-year-and-archiving-it). In short:
