@@ -15,7 +15,7 @@
 // ============================================
 const CONFIG = {
   CURRENT_YEAR: 2026,        // must match `currentYear` in scripts/config.js
-  SUBMISSIONS_OPEN: true,    // set to false to stop accepting new offerings
+  SUBMISSIONS_OPEN: false,   // set to false to stop accepting new offerings
   CLOSES_ON: '',             // optional 'YYYY-MM-DD' — last day offerings are accepted (script time zone)
   NOTIFY_EMAIL: '',          // optional — comma-separated addresses to email on every new offering
   CHECK_EMAIL_DOMAIN: true,  // look up the email's domain and refuse addresses that cannot receive mail

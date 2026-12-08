@@ -122,7 +122,7 @@
             els.form.hidden = true;
             els.closed.hidden = false;
             els.closedTitle.textContent = `Offerings for ${year} are closed`;
-            els.closedText.textContent = 'Thank you for your love. Online offerings are no longer being accepted online — but every offering received is waiting to be read.';
+            els.closedText.textContent = 'Thank you for your love. Offerings are no longer being accepted online — but every offering received is waiting to be read.';
             els.status.hidden = false;
             els.status.innerHTML = '<span class="status-dot is-closed" aria-hidden="true"></span>Offerings closed';
             return;

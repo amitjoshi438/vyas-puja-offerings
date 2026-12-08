@@ -35,7 +35,7 @@ window.VYASA_CONFIG = {
             edition: 76,
             dataFile: null,          // static JSON (optional) — e.g. 'data/2026/offerings.json' once archived
             live: true,              // also fetch approved offerings from the submission endpoint
-            submissionsOpen: true,
+            submissionsOpen: false,
             closesOn: null           // optional 'YYYY-MM-DD'; form closes automatically after this date
         },
         {
