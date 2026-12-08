@@ -173,6 +173,7 @@
     font-size: 1.05rem;
     color: var(--ink-2);
 }
+.notice[hidden] { display: none; }
 .notice::before {
     content: '';
     position: absolute;
